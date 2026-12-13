@@ -310,8 +310,11 @@ def generate_subtitles(timings: list[dict], out_path: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description='Replace CHIEF demo narration with ElevenLabs audio.')
     parser.add_argument('--audio-dir', type=Path, default=DEFAULT_AUDIO_DIR)
+    parser.add_argument('--speed', type=float, default=1.75, help='Final playback speed multiplier (e.g. 1.75 for ~7.9 min).')
     parser.add_argument('--check-only', action='store_true', help='Verify audio files and durations without rendering.')
     args = parser.parse_args()
+    if args.speed <= 0.5 or args.speed > 2.5:
+        raise ValueError('--speed must be between 0.5 and 2.5')
 
     audio_dir: Path = args.audio_dir
     if not audio_dir.exists():
@@ -427,6 +430,45 @@ def main() -> int:
         check=True,
         cwd=ROOT,
     )
+
+    if abs(args.speed - 1.0) > 1e-3:
+        raw_out = ROOT / 'CHIEF_Final_Product_Demo_1x.mp4'
+        raw_srt = ROOT / 'CHIEF_Final_Subtitles_1x.srt'
+        OUT_VIDEO.replace(raw_out)
+        OUT_SUBTITLES.replace(raw_srt)
+        # Scale SRT cues
+        scaled_blocks: list[str] = []
+        for block in [b.strip() for b in raw_srt.read_text(encoding='utf-8').split('\n\n') if b.strip()]:
+            parts = block.splitlines()
+            m = re.match(r'(\d{2}:\d{2}:\d{2},\d{3}) --> (\d{2}:\d{2}:\d{2},\d{3})', parts[1])
+            if m:
+                def _to_sec(ts: str) -> float:
+                    h, mn, s_ms = ts.split(':')
+                    sc, ms = s_ms.split(',')
+                    return int(h) * 3600 + int(mn) * 60 + int(sc) + int(ms) / 1000.0
+                st = _to_sec(m.group(1)) / args.speed
+                en = _to_sec(m.group(2)) / args.speed
+                parts[1] = f'{srt_time(st)} --> {srt_time(en)}'
+            scaled_blocks.append('\n'.join(parts) + '\n')
+        OUT_SUBTITLES.write_text('\n'.join(scaled_blocks), encoding='utf-8')
+        subprocess.run(
+            [
+                FFMPEG, '-hide_banner', '-loglevel', 'error', '-y',
+                '-i', str(raw_out), '-i', str(OUT_SUBTITLES),
+                '-filter_complex', f'[0:v]setpts=PTS/{args.speed},fps=30[v];[0:a]atempo={args.speed}[a]',
+                '-map', '[v]', '-map', '[a]', '-map', '1:s',
+                '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2',
+                '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng',
+                '-movflags', '+faststart',
+                '-metadata', 'title=CHIEF - Enterprise Decision Intelligence',
+                str(OUT_VIDEO),
+            ],
+            check=True,
+            cwd=ROOT,
+        )
+        raw_out.unlink(missing_ok=True)
+        raw_srt.unlink(missing_ok=True)
 
     final_info = probe_media(OUT_VIDEO)
     OUT_REPORT.write_text(

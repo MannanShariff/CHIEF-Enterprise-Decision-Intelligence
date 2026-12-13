@@ -1,0 +1,676 @@
+1
+00:00:00,200 --> 00:00:01,432
+Meet CHIEF, Enterprise Decision Intelligence.
+
+2
+00:00:01,432 --> 00:00:05,375
+Every business decision depends on records scattered across contracts,
+email, chat, quotations, policies, tasks and approvals.
+
+3
+00:00:05,375 --> 00:00:10,798
+Finding a message is easy; knowing whether that message is valid at a
+particular time, for a particular person, is much harder.
+
+4
+00:00:10,798 --> 00:00:15,726
+CHIEF turns those fragmented records into a verified decision, shows the
+evidence behind it, and recommends the next safe action.
+
+5
+00:00:15,726 --> 00:00:19,916
+This is the real running application, using the fictional fleet
+procurement case supplied for Problem Statement Two.
+
+6
+00:00:19,916 --> 00:00:23,859
+Everything you see in the product demonstration comes from the working
+React interface and Python backend.
+
+7
+00:00:24,774 --> 00:00:26,982
+A Pune plant needs twelve buses for night-shift employees.
+
+8
+00:00:26,982 --> 00:00:29,680
+The supplier can hold that capacity only until five P M.
+
+9
+00:00:29,680 --> 00:00:32,623
+Leena Das, the procurement lead, needs a reliable answer before the
+cutoff.
+
+10
+00:00:32,623 --> 00:00:36,058
+Arjun Mehta originally owns the reservation follow-up; Nisha Paul later
+receives an accepted handoff.
+
+11
+00:00:36,058 --> 00:00:40,719
+Neha Iyer handles Finance clearance, while Vikram Shah is the vice
+president whose approval and contact instructions also matter.
+
+12
+00:00:40,719 --> 00:00:45,134
+The supplier says the price increase is eight percent, but an internal
+chat simply saying Done cannot prove that the capacity desk received a
+
+13
+00:00:45,134 --> 00:00:47,342
+valid booking request.
+
+14
+00:00:47,342 --> 00:00:51,430
+Leena needs to know whether buses are reserved, what the real recurring
+price increase is, whether that exact quote is approved, and who should
+
+15
+00:00:51,430 --> 00:00:53,474
+act.
+
+16
+00:00:53,474 --> 00:00:57,726
+The supplied ZIP contains two independent fictional JSON and JSONL
+environments, sized for one thousand and ten thousand employees, plus
+
+17
+00:00:57,726 --> 00:00:59,853
+the task guide and official checker.
+
+18
+00:01:00,774 --> 00:01:02,072
+Here is the actual design.
+
+19
+00:01:02,072 --> 00:01:04,150
+The Python loader reads the official JSONL records.
+
+20
+00:01:04,150 --> 00:01:09,344
+An indexing stage builds lookups by organization, room and record
+identity, like the index at the back of a textbook.
+
+21
+00:01:09,344 --> 00:01:13,889
+For every question, the engine checks the selected viewer and timestamp,
+finds only eligible evidence, applies deterministic rules, calculates
+
+22
+00:01:13,889 --> 00:01:18,434
+money using exact arithmetic, and returns five result groups: agreement,
+price, approval, follow-up and next action.
+
+23
+00:01:18,434 --> 00:01:20,771
+FastAPI exposes these verified results to the React interface.
+
+24
+00:01:20,771 --> 00:01:23,888
+An event can refresh the relevant indexes, and duplicate events are
+ignored.
+
+25
+00:01:23,888 --> 00:01:26,745
+Gemini sits off to the side as an optional prose layer.
+
+26
+00:01:26,745 --> 00:01:31,939
+It receives only abstract state and action categories and two booleans;
+it never sees source records or determines official answers.
+
+27
+00:01:31,939 --> 00:01:35,315
+The official checker runs fully offline, so a model outage cannot alter
+correctness.
+
+28
+00:01:36,229 --> 00:01:39,615
+We begin in Regional Operations, the one-thousand-employee sample, at
+four twelve P M.
+
+29
+00:01:39,615 --> 00:01:42,741
+The reservation is unverified and the supplier cutoff is forty-eight
+minutes away.
+
+30
+00:01:42,741 --> 00:01:45,085
+CHIEF recommends a capacity-only hold request for human review.
+
+31
+00:01:45,085 --> 00:01:48,471
+Arjun Mehta is the current owner, and the price is still pending
+approval.
+
+32
+00:01:48,471 --> 00:01:50,294
+The original agreement is forty-eight lakh rupees.
+
+33
+00:01:50,294 --> 00:01:52,899
+The current signed annual cost is fifty-two lakh eighty thousand.
+
+34
+00:01:52,899 --> 00:01:58,109
+The new recurring annual cost is fifty-eight lakh eight thousand, an
+increase of five lakh twenty-eight thousand, or ten percent.
+
+35
+00:01:58,109 --> 00:02:00,453
+Why does that differ from the supplier’s eight-percent claim?
+
+36
+00:02:00,453 --> 00:02:02,537
+Mandatory dispatch is part of the recurring cost.
+
+37
+00:02:02,537 --> 00:02:07,746
+One-time mobilisation belongs in the first-year total, while optional
+GPS, taxes and the refundable deposit are excluded from this comparison.
+
+38
+00:02:07,746 --> 00:02:11,653
+Finance and vice-president votes, policy limits, contact restrictions,
+reminder owner and delivery evidence appear below.
+
+39
+00:02:11,653 --> 00:02:15,039
+The unsent supplier draft can be copied, but CHIEF does not send it.
+
+40
+00:02:15,039 --> 00:02:17,383
+Capacity reservation and spending approval are deliberately separate
+decisions.
+
+41
+00:02:18,305 --> 00:02:22,646
+The Evidence screen shows records that this viewer is allowed to see at
+the selected review time.
+
+42
+00:02:22,646 --> 00:02:25,965
+Open the signed agreement to see the source of the lot and cutoff.
+
+43
+00:02:25,965 --> 00:02:28,774
+The latest effective amendment and eligible quotation establish the
+current terms.
+
+44
+00:02:28,774 --> 00:02:31,071
+Supplier mail links a received attachment to that quotation.
+
+45
+00:02:31,071 --> 00:02:34,391
+Policy, Finance sign-off, vice-president sign-off and vice-president
+instruction each support a different control.
+
+46
+00:02:34,391 --> 00:02:37,966
+An accepted ownership handoff, delivery receipt and reminder ledger
+appear when they are relevant.
+
+47
+00:02:37,966 --> 00:02:41,029
+Their technical IDs live inside details for auditability, not as
+dashboard labels.
+
+48
+00:02:41,029 --> 00:02:42,561
+Now inspect the rejected chat record.
+
+49
+00:02:42,561 --> 00:02:47,413
+A message saying Done is visible, but it is not a delivered HOLD message
+addressed to the agreement desk.
+
+50
+00:02:47,413 --> 00:02:49,966
+The engine also rejects withdrawn, outdated, future and
+unrelated-organization records.
+
+51
+00:02:49,966 --> 00:02:54,817
+This is why CHIEF can explain not just which answer it chose, but why
+tempting alternatives did not count.
+
+52
+00:02:55,734 --> 00:02:58,467
+Decision History replays six actual questions for the same Pune case.
+
+53
+00:02:58,467 --> 00:03:01,199
+At four twelve, the initial review has no qualifying reservation
+delivery.
+
+54
+00:03:01,199 --> 00:03:02,442
+At four twenty-four, responsibility transfers.
+
+55
+00:03:02,442 --> 00:03:04,181
+At four thirty-six, the eligible quotation changes.
+
+56
+00:03:04,181 --> 00:03:06,913
+At four forty-three, the approval state changes for the exact quote.
+
+57
+00:03:06,913 --> 00:03:10,143
+At four forty-eight, a qualifying delivery is available and the
+reservation becomes verified.
+
+58
+00:03:10,143 --> 00:03:15,111
+The delivery record has its own timestamp; four forty-eight is the time
+of this review, not an invented delivery time.
+
+59
+00:03:15,111 --> 00:03:18,341
+At five oh one, the final review still uses its own time-specific
+evidence.
+
+60
+00:03:18,341 --> 00:03:21,819
+Select any point and the comparison panel shows what changed from the
+previous selection.
+
+61
+00:03:21,819 --> 00:03:24,800
+The engine never borrows a later email to answer an earlier question.
+
+62
+00:03:24,800 --> 00:03:27,781
+This is temporal reasoning in ordinary language: ask what was knowable
+then.
+
+63
+00:03:27,781 --> 00:03:30,266
+Even when reservation is verified, CHIEF checks price authorization
+separately.
+
+64
+00:03:30,266 --> 00:03:33,992
+The timeline labels are computed from real changes, not written as a
+fictional event diary.
+
+65
+00:03:34,915 --> 00:03:37,844
+The AI Assistant is a guided business conversation, not an unrestricted
+chatbot.
+
+66
+00:03:37,844 --> 00:03:42,238
+We can ask whether twelve buses are reserved, why the price increase is
+higher, whether Finance approved the quotation, who owns the
+
+67
+00:03:42,238 --> 00:03:46,631
+reservation, what to do before the cutoff, and why an earlier message
+was rejected.
+
+68
+00:03:46,631 --> 00:03:49,560
+Each answer comes from the authorized Python decision for the selected
+time.
+
+69
+00:03:49,560 --> 00:03:52,733
+Evidence links open the exact supporting record, and the answer can be
+copied.
+
+70
+00:03:52,733 --> 00:03:56,150
+An unrelated weather question receives an honest scope message instead
+of an invented answer.
+
+71
+00:03:56,150 --> 00:03:58,347
+The Explain with Gemini button is optional and explicit.
+
+72
+00:03:58,347 --> 00:04:00,788
+When available, it turns sanitized abstract categories into short prose.
+
+73
+00:04:00,788 --> 00:04:03,229
+The screen labels live, cached and local fallback explanations
+differently.
+
+74
+00:04:03,229 --> 00:04:04,693
+The key remains on the server.
+
+75
+00:04:04,693 --> 00:04:07,622
+No contract, person, amount, email or dataset record is sent to Gemini.
+
+76
+00:04:07,622 --> 00:04:11,283
+If the provider fails, the verified result remains available and a
+categorized local fallback appears.
+
+77
+00:04:11,283 --> 00:04:14,457
+API calls, tokens, latency and estimated cost are tracked separately
+from official evaluation.
+
+78
+00:04:15,372 --> 00:04:18,487
+Scenario Analysis uses the same decision engine in an isolated in-memory
+workspace.
+
+79
+00:04:18,487 --> 00:04:21,342
+We reset between examples so each starts from the opening case.
+
+80
+00:04:21,342 --> 00:04:23,418
+A supplier quotation revision changes the eligible price.
+
+81
+00:04:23,418 --> 00:04:24,975
+Withdrawal removes a quotation from consideration.
+
+82
+00:04:24,975 --> 00:04:27,311
+Finance approval adds a vote for the exact quote.
+
+83
+00:04:27,311 --> 00:04:29,128
+A vice-president pause changes the supplier-contact rule.
+
+84
+00:04:29,128 --> 00:04:30,426
+An accepted handoff moves responsibility.
+
+85
+00:04:30,426 --> 00:04:33,281
+A qualifying booking delivery changes the reservation evidence and next
+action.
+
+86
+00:04:33,281 --> 00:04:37,693
+A duplicate event is ignored: idempotency simply means the same event
+does not produce a second effect.
+
+87
+00:04:37,693 --> 00:04:40,289
+Finally, viewer access is revoked, and private decision groups
+disappear.
+
+88
+00:04:40,289 --> 00:04:43,663
+The before and after panels show the recomputed outcome, not a canned
+animation.
+
+89
+00:04:43,663 --> 00:04:48,854
+Some changes may have no effect at a given time because the policy or
+current evidence already determines the answer.
+
+90
+00:04:48,854 --> 00:04:50,151
+Reset restores the original sample.
+
+91
+00:04:50,151 --> 00:04:53,526
+No scenario sends email, reserves a bus, approves expenditure or
+dispatches a reminder.
+
+92
+00:04:54,440 --> 00:04:56,963
+Now we explicitly switch to Enterprise Operations, the
+ten-thousand-employee sample.
+
+93
+00:04:56,963 --> 00:05:02,514
+This is an independent dataset supplied to test the same rules at a
+larger scale; switching environments is not a business event.
+
+94
+00:05:02,514 --> 00:05:05,793
+The interface loads its own opening question, contract records and six
+review times.
+
+95
+00:05:05,793 --> 00:05:09,830
+In this provided Pune case, the opening business figures happen to match
+the smaller fixture, but record identities and the broader dataset are
+
+96
+00:05:09,830 --> 00:05:11,849
+separate.
+
+97
+00:05:11,849 --> 00:05:15,633
+The same Overview, Evidence, Decision History and Assistant screens work
+here without a second implementation.
+
+98
+00:05:15,633 --> 00:05:20,174
+We can inspect this environment’s eligible sources, select its four
+forty-eight review and ask the booking question again.
+
+99
+00:05:20,174 --> 00:05:22,193
+The point is not a hardcoded dashboard answer.
+
+100
+00:05:22,193 --> 00:05:26,230
+The Python engine reads the selected dataset, indexes its records,
+enforces the selected question’s viewer and time, then recomputes the
+
+101
+00:05:26,230 --> 00:05:28,248
+five verified result groups.
+
+102
+00:05:28,248 --> 00:05:33,042
+The official checker evaluates every question in both datasets, far
+beyond the single contract highlighted in this product interface.
+
+103
+00:05:33,964 --> 00:05:36,176
+Security and Access explains the boundaries actually implemented.
+
+104
+00:05:36,176 --> 00:05:40,601
+An answer belongs to an organization, a room, a fixed simulated viewer
+and a review timestamp.
+
+105
+00:05:40,601 --> 00:05:42,260
+The server authorizes before returning evidence.
+
+106
+00:05:42,260 --> 00:05:44,472
+Unknown viewers and cross-organization requests produce null decisions.
+
+107
+00:05:44,472 --> 00:05:46,961
+Future and withdrawn information is excluded from earlier reviews.
+
+108
+00:05:46,961 --> 00:05:52,123
+Run Security Checks to see five synthetic checks, including a
+prompt-injection record that does not change the deterministic answer,
+
+109
+00:05:52,123 --> 00:05:54,704
+and a repeated request that returns the same result.
+
+110
+00:05:54,704 --> 00:05:58,299
+In Scenario Analysis, revoking access removes the protected decision
+details from the response.
+
+111
+00:05:58,299 --> 00:06:02,723
+Gemini receives sanitized categories, and its API key is stored
+server-side, outside browser state and recordings.
+
+112
+00:06:02,723 --> 00:06:06,042
+These are local sample security boundaries, not a substitute for
+production login.
+
+113
+00:06:06,042 --> 00:06:09,913
+A real enterprise deployment still needs authenticated users,
+server-enforced tenant membership, persistent audit logs, secure
+
+114
+00:06:09,913 --> 00:06:11,849
+secrets, monitoring and independent security testing.
+
+115
+00:06:12,764 --> 00:06:15,491
+System Performance keeps engineering metrics away from the manager’s
+main dashboard.
+
+116
+00:06:15,491 --> 00:06:19,210
+The official correctness checker reports twenty out of twenty on the
+one-thousand-person dataset and twenty out of twenty on the
+
+117
+00:06:19,210 --> 00:06:22,929
+ten-thousand-person dataset: forty out of forty for this correctness
+component.
+
+118
+00:06:22,929 --> 00:06:26,896
+All six thousand six hundred and ten checked result groups match, and
+twenty-six automated tests pass.
+
+119
+00:06:26,896 --> 00:06:28,631
+Official evaluation makes zero external AI calls.
+
+120
+00:06:28,631 --> 00:06:30,863
+The recorded local benchmark compares scanning with indexed lookup.
+
+121
+00:06:30,863 --> 00:06:36,317
+At one thousand employees, full execution was zero point five three
+eight nine seconds for scanning and zero point four two nine eight
+
+122
+00:06:36,317 --> 00:06:39,045
+seconds for indexing, about one point two five times faster.
+
+123
+00:06:39,045 --> 00:06:43,507
+At ten thousand employees, it was sixteen point five nine zero five
+versus seven point three five five one seconds, about two point two six
+
+124
+00:06:43,507 --> 00:06:45,739
+times faster.
+
+125
+00:06:45,739 --> 00:06:49,210
+Indexing spends more Python memory to avoid repeated scans; it does not
+save memory.
+
+126
+00:06:49,210 --> 00:06:51,441
+These are single-run measurements, not a guaranteed production latency.
+
+127
+00:06:51,441 --> 00:06:54,664
+Gemini inference counters are separate, and provider billing remains the
+authoritative cost record.
+
+128
+00:06:55,583 --> 00:06:57,969
+Settings contains only working preferences and safe status information.
+
+129
+00:06:57,969 --> 00:07:01,415
+Light and dark themes change immediately, and the choice persists in
+this browser.
+
+130
+00:07:01,415 --> 00:07:04,330
+The screen identifies the selected sample environment, contract and
+simulated viewer.
+
+131
+00:07:04,330 --> 00:07:09,102
+It also shows whether Gemini is configured, the chosen model, attempted
+calls in this server session, input and output token counts, last
+
+132
+00:07:09,102 --> 00:07:11,487
+response latency and last error.
+
+133
+00:07:11,487 --> 00:07:13,078
+The API key is never displayed.
+
+134
+00:07:13,078 --> 00:07:16,789
+A server restart resets these in-memory counters, so they are not a
+billing ledger.
+
+135
+00:07:16,789 --> 00:07:19,440
+The product remains a local read-only sample with isolated simulations.
+
+136
+00:07:19,440 --> 00:07:23,417
+It is an adaptable decision architecture, but live Gmail, Outlook,
+Slack, Teams, document management, persistent databases, production
+
+137
+00:07:23,417 --> 00:07:27,393
+authentication and real-time enterprise ingestion are future
+integrations, not features being claimed today.
+
+138
+00:07:28,307 --> 00:07:32,517
+CHIEF can reduce manual searching, clarify responsibility, reveal
+pricing discrepancies, prevent decisions based on stale information, and
+
+139
+00:07:32,517 --> 00:07:34,622
+make evidence visible before action.
+
+140
+00:07:34,622 --> 00:07:38,642
+It also avoids unnecessary AI calls because the deterministic engine
+does the factual work.
+
+141
+00:07:38,642 --> 00:07:42,661
+The next engineering steps are real authentication, tenant enforcement,
+durable data and audit trails, secure ingestion, monitoring, backups and
+
+142
+00:07:42,661 --> 00:07:44,670
+deployment testing.
+
+143
+00:07:44,670 --> 00:07:49,263
+Today, this working sample demonstrates the core idea: CHIEF does not
+simply tell organizations what happened.
+
+144
+00:07:49,263 --> 00:07:53,282
+It verifies what is true, identifies what changed, and recommends what
+should happen next.
+
+145
+00:07:53,282 --> 00:07:53,569
+CHIEF.
+
+146
+00:07:53,569 --> 00:07:54,430
+Enterprise Decision Intelligence.
+
+147
+00:07:54,430 --> 00:07:55,579
+Clarity in every decision.
