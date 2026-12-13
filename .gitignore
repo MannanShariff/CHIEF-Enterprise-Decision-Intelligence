@@ -45,9 +45,8 @@ WorkElate-Both-Participants.zip
 CHIEF-PS2-*.zip
 Mira/
 
-# Large raw recordings & temporary audio/render artifacts (keep final README demo video tracked)
+# Large video files, raw recordings & temporary audio/render artifacts
 *.mp4
-!demo_video/CHIEF_Final_Product_Demo.mp4
 *.webm
 *.wav
 *.mp3
