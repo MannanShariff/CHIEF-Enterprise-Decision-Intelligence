@@ -258,7 +258,9 @@ def build_audio_filter(audio_dur: float, target_dur: float) -> str:
     fade_out_start = max(0.0, audio_dur - 0.04)
     return (
         f'[2:a]aformat=sample_rates=48000:channel_layouts=stereo,'
-        f'loudnorm=I=-16:TP=-1.5:LRA=11,'
+        f'highpass=f=80,'
+        f'acompressor=threshold=-18dB:ratio=2.5:attack=15:release=150:makeup=4dB,'
+        f'loudnorm=I=-14:TP=-1.0:LRA=9,'
         f'afade=t=in:st=0:d=0.03,'
         f'afade=t=out:st={fade_out_start:.3f}:d=0.04,'
         f'adelay={delay_ms}|{delay_ms},'
@@ -310,7 +312,7 @@ def generate_subtitles(timings: list[dict], out_path: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description='Replace CHIEF demo narration with ElevenLabs audio.')
     parser.add_argument('--audio-dir', type=Path, default=DEFAULT_AUDIO_DIR)
-    parser.add_argument('--speed', type=float, default=1.75, help='Final playback speed multiplier (e.g. 1.75 for ~7.9 min).')
+    parser.add_argument('--speed', type=float, default=1.6, help='Final playback speed multiplier (e.g. 1.6 for ~8m 41s).')
     parser.add_argument('--check-only', action='store_true', help='Verify audio files and durations without rendering.')
     args = parser.parse_args()
     if args.speed <= 0.5 or args.speed > 2.5:

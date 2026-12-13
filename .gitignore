@@ -61,6 +61,7 @@ demo_video/final_concat.txt
 demo_video/final_sync_report.json
 demo_video/chapter_*.png
 
-# Logs & local backups
+# Logs, local reports & backups
 *.log
 _local_backup/
+FINAL_SUBMISSION_REPORT.md

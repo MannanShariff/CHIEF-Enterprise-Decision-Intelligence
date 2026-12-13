@@ -8,9 +8,9 @@ CHIEF transforms scattered contracts, amendments, supplier quotes, emails, chat 
 
 ## Product Demo Video
 
-[![Watch CHIEF Product Walkthrough (7m 56s)](demo_video/CHIEF_Thumbnail.png)](https://drive.google.com/file/d/1yYz3TjcMQjKef5nHxyaWD95SWBhoBLeB/view?usp=sharing)
+[![Watch CHIEF Product Walkthrough (8m 41s)](demo_video/CHIEF_Thumbnail.png)](https://drive.google.com/file/d/1yYz3TjcMQjKef5nHxyaWD95SWBhoBLeB/view?usp=sharing)
 
-**[▶ Watch the Product Walkthrough on Google Drive (7m 56s · 1080p)](https://drive.google.com/file/d/1yYz3TjcMQjKef5nHxyaWD95SWBhoBLeB/view?usp=sharing)**
+**[▶ Watch the Product Walkthrough on Google Drive (8m 41s · 1080p)](https://drive.google.com/file/d/1yYz3TjcMQjKef5nHxyaWD95SWBhoBLeB/view?usp=sharing)**
 
 ---
 
