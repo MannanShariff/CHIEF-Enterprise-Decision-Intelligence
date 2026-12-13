@@ -8,11 +8,9 @@ CHIEF unifies scattered contracts, amendments, supplier quotations, email thread
 
 ## Product Walkthrough Video
 
-[![Watch CHIEF — Full Product Walkthrough (7m 56s, 1080p)](demo_video/CHIEF_Thumbnail.png)](demo_video/CHIEF_Final_Product_Demo.mp4)
+[![Watch CHIEF — Full Product Walkthrough (7m 56s, 1080p)](demo_video/CHIEF_Thumbnail.png)](https://github.com/MannanShariff/CHIEF-Enterprise-Decision-Intelligence/raw/main/demo_video/CHIEF_Final_Product_Demo.mp4)
 
-**[▶ Watch Full Product Walkthrough (`demo_video/CHIEF_Final_Product_Demo.mp4` · 7m 56s · 1080p Full HD · 24.0 MiB)](demo_video/CHIEF_Final_Product_Demo.mp4)**
-
-> Subtitles included as an embedded English track (`mov_text`) and standalone [CHIEF_Final_Subtitles.srt](demo_video/CHIEF_Final_Subtitles.srt).
+**[▶ Play Full Product Walkthrough (7m 56s · 1080p Full HD · 24.0 MiB)](https://github.com/MannanShariff/CHIEF-Enterprise-Decision-Intelligence/raw/main/demo_video/CHIEF_Final_Product_Demo.mp4)** · [Download Subtitles (.srt)](demo_video/CHIEF_Final_Subtitles.srt)
 
 <details>
 <summary><strong>Video Chapter Index (7m 56s · 1.75x Pacing)</strong></summary>
