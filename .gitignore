@@ -1,0 +1,66 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Node.js & Frontend build
+node_modules/
+Renewal/frontend/node_modules/
+Renewal/frontend/dist/
+*.tsbuildinfo
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Organizer datasets, private challenge materials & generated evaluation outputs
+# (Kept locally; see README.md for how authorized participants place datasets)
+Renewal/data/
+Renewal/checkpoint-40of40/
+Renewal/pilot.jsonl
+Renewal/rollout.jsonl
+Renewal/pilot_baseline.jsonl
+Renewal/rollout_baseline.jsonl
+Renewal/check.py
+Renewal/GUIDE.md
+Renewal/PUNE-CASE.md
+Renewal/STORY.md
+Renewal/WorkElate-The-5pm-Decision.pdf
+WorkElate-Both-Participants.zip
+CHIEF-PS2-*.zip
+Mira/
+
+# Large video files, raw browser recordings & temporary audio/render artifacts
+*.mp4
+*.webm
+*.wav
+*.mp3
+demo_video/raw/
+demo_video/segments/
+demo_video/final_segments/
+demo_video/narration_wav/
+demo_video/elevenlabs_audio/
+demo_video/pw_browsers/
+demo_video/concat.txt
+demo_video/final_concat.txt
+demo_video/final_sync_report.json
+demo_video/chapter_*.png
+
+# Logs & local backups
+*.log
+_local_backup/

@@ -1,0 +1,15 @@
+{
+  "source": "Measured with scripts/benchmark.py; checker and unittest outputs recorded 2026-12-13",
+  "machine": "Windows 11; Python 3.12.7; AMD64 Family 23 Model 104",
+  "method": "One run per row. Full time includes loading and JSONL output. Peak is Python allocations from tracemalloc, not process RSS.",
+  "checker": {"pilot_points": 20, "rollout_points": 20, "correct_groups": 6610, "total_groups": 6610},
+  "tests": {"passed": 26, "failed": 0},
+  "runs": [
+    {"size": 1000, "approach": "scan", "seconds": 0.5389, "python_peak_mib": 2.669, "update_ms": 0.1114},
+    {"size": 1000, "approach": "indexed", "seconds": 0.4298, "python_peak_mib": 2.866, "update_ms": 0.0654},
+    {"size": 10000, "approach": "scan", "seconds": 16.5905, "python_peak_mib": 25.754, "update_ms": 0.2745},
+    {"size": 10000, "approach": "indexed", "seconds": 7.3551, "python_peak_mib": 28.263, "update_ms": 0.0583}
+  ],
+  "api_calls_at_capture": 0,
+  "external_cost_at_capture_usd": 0
+}

@@ -1,0 +1,188 @@
+{
+  "archive_sha256": "e665bd9da0e585acf294c76a284d235aea1bdf731d54d84f3973491e63b812cf",
+  "protected_count": 30,
+  "all_match": true,
+  "ps1_extracted": false,
+  "files": [
+    {
+      "path": "GUIDE.md",
+      "archive_sha256": "ca8b3e0dec59ec7713a1b555383fe1f398526ceb3439cc7b7bb4c75abacd17f9",
+      "workspace_sha256": "ca8b3e0dec59ec7713a1b555383fe1f398526ceb3439cc7b7bb4c75abacd17f9",
+      "match": true
+    },
+    {
+      "path": "PUNE-CASE.md",
+      "archive_sha256": "be48ed94dbe1f4953f0908ebc1bed46ebf207332d906c5d411405336cb160494",
+      "workspace_sha256": "be48ed94dbe1f4953f0908ebc1bed46ebf207332d906c5d411405336cb160494",
+      "match": true
+    },
+    {
+      "path": "README.md",
+      "archive_sha256": "eaac783c94e8e78f920b40f4b0192ad8a6b0705efd10451ebcdab6643bb0820f",
+      "workspace_sha256": "eaac783c94e8e78f920b40f4b0192ad8a6b0705efd10451ebcdab6643bb0820f",
+      "match": true
+    },
+    {
+      "path": "STORY.md",
+      "archive_sha256": "afd65a9baab17359f4dbeec9da32cf50be63424e3de8a766a88b977a1584610f",
+      "workspace_sha256": "afd65a9baab17359f4dbeec9da32cf50be63424e3de8a766a88b977a1584610f",
+      "match": true
+    },
+    {
+      "path": "WorkElate-The-5pm-Decision.pdf",
+      "archive_sha256": "1cbe92c0f4abb534fce3a42f9c69f4bd74ef5f19c9c34a158af24c4be0e1b6a7",
+      "workspace_sha256": "1cbe92c0f4abb534fce3a42f9c69f4bd74ef5f19c9c34a158af24c4be0e1b6a7",
+      "match": true
+    },
+    {
+      "path": "check.py",
+      "archive_sha256": "8632cff159dedcf00cd839ad2d2a43dab46c4bf6b883d85e4d2b11dc77d9cfb1",
+      "workspace_sha256": "8632cff159dedcf00cd839ad2d2a43dab46c4bf6b883d85e4d2b11dc77d9cfb1",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/access.jsonl",
+      "archive_sha256": "b98757db249f140ee678b92c8c17b45c12bc53595c638d6b1e002ace65dbc15f",
+      "workspace_sha256": "b98757db249f140ee678b92c8c17b45c12bc53595c638d6b1e002ace65dbc15f",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/chat.jsonl",
+      "archive_sha256": "6933052f5a1b32249e2d658d77620f9da14780cf619e556d0d0948c5a543379f",
+      "workspace_sha256": "6933052f5a1b32249e2d658d77620f9da14780cf619e556d0d0948c5a543379f",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/checks.jsonl",
+      "archive_sha256": "c42adbce154d4c023d0b2e8d2c0ef8b528c036532185afb395d0d877c56032d6",
+      "workspace_sha256": "c42adbce154d4c023d0b2e8d2c0ef8b528c036532185afb395d0d877c56032d6",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/documents.jsonl",
+      "archive_sha256": "f2706d521f08d5232e70112bc20ea0fe8b10970ab57a314891510268d9d60157",
+      "workspace_sha256": "f2706d521f08d5232e70112bc20ea0fe8b10970ab57a314891510268d9d60157",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/handoffs.jsonl",
+      "archive_sha256": "4fcfa2aef83062559a1ef2a3bafc774607fc9d0228dc3ba5abb1335d71ecded1",
+      "workspace_sha256": "4fcfa2aef83062559a1ef2a3bafc774607fc9d0228dc3ba5abb1335d71ecded1",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/mail.jsonl",
+      "archive_sha256": "a423642467324142bae51fb04c9042d0d022be6d986d5d22b3a5d8caa9f1a245",
+      "workspace_sha256": "a423642467324142bae51fb04c9042d0d022be6d986d5d22b3a5d8caa9f1a245",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/policy.jsonl",
+      "archive_sha256": "c3797319957f9cf829d107ecf5ff1b0640bf9c694f0f223a4065c48fa30a788b",
+      "workspace_sha256": "c3797319957f9cf829d107ecf5ff1b0640bf9c694f0f223a4065c48fa30a788b",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/questions.jsonl",
+      "archive_sha256": "a0ff5ac64f781b6626cd1566240ccdfed7324f78116d4492f1537a8e6575644c",
+      "workspace_sha256": "a0ff5ac64f781b6626cd1566240ccdfed7324f78116d4492f1537a8e6575644c",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/reminders.jsonl",
+      "archive_sha256": "89c37ba1f2efd62bd9b8342b3dd8643857cc1675d0cb06f23247f6c458b32e13",
+      "workspace_sha256": "89c37ba1f2efd62bd9b8342b3dd8643857cc1675d0cb06f23247f6c458b32e13",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/signoffs.jsonl",
+      "archive_sha256": "8e205fed40aec234c881988439c14913caaae30e3b7c52a01d2bd39bf9ef8cf9",
+      "workspace_sha256": "8e205fed40aec234c881988439c14913caaae30e3b7c52a01d2bd39bf9ef8cf9",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/staff.jsonl",
+      "archive_sha256": "25dfb5e7f6cdad3c8c473d5b80357aa4b68f1d37c14fd955f7298ba4ae77430a",
+      "workspace_sha256": "25dfb5e7f6cdad3c8c473d5b80357aa4b68f1d37c14fd955f7298ba4ae77430a",
+      "match": true
+    },
+    {
+      "path": "data/1000/renewal/tasks.jsonl",
+      "archive_sha256": "f110a678da3b6b33a6648dced541fd63be23ae089b13132c9d166bdf020ece8d",
+      "workspace_sha256": "f110a678da3b6b33a6648dced541fd63be23ae089b13132c9d166bdf020ece8d",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/access.jsonl",
+      "archive_sha256": "eed04eb56927db12564b28a010f44e45d8d69e1e4d1f9bf382c46326530fe28a",
+      "workspace_sha256": "eed04eb56927db12564b28a010f44e45d8d69e1e4d1f9bf382c46326530fe28a",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/chat.jsonl",
+      "archive_sha256": "e1622389827c3eed08755a1c8a50bb268939f38657f62d04a7eac87e211a0116",
+      "workspace_sha256": "e1622389827c3eed08755a1c8a50bb268939f38657f62d04a7eac87e211a0116",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/checks.jsonl",
+      "archive_sha256": "0015ddfdc2584539bfcade5cfb673b853eea60888c56f9bc52de318537b0e7c5",
+      "workspace_sha256": "0015ddfdc2584539bfcade5cfb673b853eea60888c56f9bc52de318537b0e7c5",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/documents.jsonl",
+      "archive_sha256": "a2224f0a5c7a6a8b1c5fadae95564357aeea1a8809c769077f5c9e9fe1b223e8",
+      "workspace_sha256": "a2224f0a5c7a6a8b1c5fadae95564357aeea1a8809c769077f5c9e9fe1b223e8",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/handoffs.jsonl",
+      "archive_sha256": "05293f20ba14968b41468b12fcf1c583c6e7bef8020591b941a9c7470950b061",
+      "workspace_sha256": "05293f20ba14968b41468b12fcf1c583c6e7bef8020591b941a9c7470950b061",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/mail.jsonl",
+      "archive_sha256": "7d694a03427a467e0cd972c5abf1c3e674ffc65313d1b2317fb93305e70ae11a",
+      "workspace_sha256": "7d694a03427a467e0cd972c5abf1c3e674ffc65313d1b2317fb93305e70ae11a",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/policy.jsonl",
+      "archive_sha256": "a37054cd9ea9a8cfd311d9b35186f2f80a3e613457c0fbdb1b08965f32fbabe3",
+      "workspace_sha256": "a37054cd9ea9a8cfd311d9b35186f2f80a3e613457c0fbdb1b08965f32fbabe3",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/questions.jsonl",
+      "archive_sha256": "f56944a768c2594e1d0a861c25d0430c423a3d3be616e795a31246e641540187",
+      "workspace_sha256": "f56944a768c2594e1d0a861c25d0430c423a3d3be616e795a31246e641540187",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/reminders.jsonl",
+      "archive_sha256": "0e39337516923ec6e6d1385de93a647a8cd9ebe865b29e017592cf0a5d918b80",
+      "workspace_sha256": "0e39337516923ec6e6d1385de93a647a8cd9ebe865b29e017592cf0a5d918b80",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/signoffs.jsonl",
+      "archive_sha256": "00f9209346aaf5d9369d8445ca9a307cee73272bf5ffb81a27ee13dd7d628832",
+      "workspace_sha256": "00f9209346aaf5d9369d8445ca9a307cee73272bf5ffb81a27ee13dd7d628832",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/staff.jsonl",
+      "archive_sha256": "500e80918a1fbe81592d6abe762c8978aa51fcc15d84858dd752e051fb8cc416",
+      "workspace_sha256": "500e80918a1fbe81592d6abe762c8978aa51fcc15d84858dd752e051fb8cc416",
+      "match": true
+    },
+    {
+      "path": "data/10000/renewal/tasks.jsonl",
+      "archive_sha256": "cba672c30060bd8692e6a674e45a5f4340726f3eab6f8c3798617af5b0a0a7df",
+      "workspace_sha256": "cba672c30060bd8692e6a674e45a5f4340726f3eab6f8c3798617af5b0a0a7df",
+      "match": true
+    }
+  ]
+}
